@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -14,6 +15,7 @@ interface Role {
   highlights: string[];
   tools: string[];
   accent: string;
+  workSamples?: string;
 }
 
 const roles: Role[] = [
@@ -31,6 +33,7 @@ const roles: Role[] = [
     ],
     tools: ["Canva", "Video Content", "Social Media"],
     accent: "#c97b6b",
+    workSamples: "https://drive.google.com/drive/folders/1PiCJLMT07Lp1Uw779wZIxnClWq0usIXa?usp=sharing",
   },
   {
     number: "02",
@@ -173,6 +176,23 @@ export default function Experience() {
                         </div>
                       ))}
                     </div>
+
+                    {/* Work samples link */}
+                    {role.workSamples && (
+                      <a
+                        href={role.workSamples}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                          fontFamily: "var(--font-dm-sans)",
+                          color: role.accent,
+                        }}
+                        className="mt-6 text-sm font-medium inline-flex items-center gap-2 hover:gap-3 transition-all duration-200"
+                      >
+                        View Work Samples
+                        <span className="text-base">→</span>
+                      </a>
+                    )}
                   </div>
                 </div>
 
